@@ -1,20 +1,22 @@
-ここではSIT-WTを使ってiOS端末実機でMobile Safari上の自動テストを実行する手順を説明します。
+ここではiOSシミュレータもしくはiOS端末実機上のMobile SafariでSIT-WTの自動テストを実行する手順を説明します。
 全体の大まかな流れは下記の通りです。
 
-* 動作環境
-* SafariLauncherのビルド
-* 固有の設定が必要なパラメータの設定
-* Demo:テストの実行
+* 実行環境
+* プロパティファイル作成
+* 実機の設定
+* テストの実行
 
-## 動作環境
-SIToolkitの動作環境に加え、以下のソフトウェアをインストールします。
+## 実行環境
+SI-Toolkitの動作環境に加え、以下のソフトウェアをインストールします。
 + Xcode
 + Homebrew
 + Node.js
 + Appium
-+ ideviceinstaller
-+ ios-webkit-debug-proxy
++ Carthage
 + ios-deploy
++ ios-webkit-debug-proxy
+
+### 実行環境の準備
 
 下記コマンドでソフトウェアの入手およびインストールを行います。
 
@@ -23,12 +25,12 @@ xcode-select --install
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew install node
 npm install -g appium
+brew install carthage
 npm install -g ios-deploy
-brew install ideviceinstaller
 brew install ios-webkit-debug-proxy
 ```
 + **xcode-select**
-Xcodeインストール済みであれば実行不要です。xcode-selectコマンドを実行するとコマンドライン・デベロッパ・ツールのインストールを促すポップアップが表示されます。「Xcode を入手」ボタンを押下するとApp StoreのXcodeページが表示されるため、「インストール」ボタンを押下して、Xcodeのインストールを開始します。
+xcode-selectコマンドを実行するとコマンドライン・デベロッパ・ツールのインストールを促すポップアップが表示されます。「Xcode を入手」ボタンを押下するとApp StoreのXcodeページが表示されるため、「インストール」ボタンを押下して、Xcodeのインストールを開始します。
 
 + **ruby**
 上記rubyコマンドはOS X 用パッケージマネージャーであるHomebrewのインストールです。brewコマンドによるパッケージのインストールが可能になります。
@@ -37,68 +39,92 @@ Xcodeインストール済みであれば実行不要です。xcode-selectコマ
 Node.js用パッケージマネージャであるnpmはNode.jsに同梱されているため、個別のインストールは必要ありません。
 
 
-### Appiumのインストール確認
-Appiumはappium-doctorコマンドでインストールの確認ができます。以下の通りコマンドを実行し、「iOS Checks were successful.」と表示されればOKです。
+## プロパティファイル作成
+テスト実行時に必要となるプロパティファイルを作成します。
+3行目のdeviceName、platformVersionは、テストしたい端末に合わせて設定します。
+4行目のudidは、実機を使用する場合のみ必要になります。「\<UDID\>」をテスト対象端末のUDIDに置き換えて実行します。確認方法は[こちら](#UDIDの確認方法)を参考にしてください。
+
 ```
-$ appium-doctor
-Running iOS Checks
-✔ Xcode is installed at /Applications/Xcode.app/Contents/Developer
-✔ Xcode Command Line Tools are installed.
-✔ DevToolsSecurity is enabled.
-✔ The Authorization DB is set up properly.
-✔ Node binary found at /usr/local/bin/node
-✔ iOS Checks were successful.
-...
+cd project_root
+mkdir -p src/main/resources
+echo -e browserName=Safari\\ndeviceName=iPhone 6s Plus\\nplatformVersion=10.X > src/main/resources/capabilities.properties
+echo udid=<UDID> >> src/main/resources/capabilities.properties
 ```
 
-### 実機の設定
+上記ではDesired Capabilitiesと呼ばれる、Appium Serverの振る舞いを定義するキー・値のペアを、
+SIT-WTが使用するプロパティファイルcapability.propertiesとして作成しています。
 
-#### UI Automation有効化
-Appiumで自動テストを実行するための設定です。
 
-「設定」＞「デベロッパ」＞「Enable UI Automation」スイッチをONにします。
 
-#### Web Inspectorの有効化
+## 実機の設定
+
+### Web Inspectorの有効化
+
 ios-webkit-debug-proxyで実機上のWebViewにアクセスするため、Web Inspectorを有効にします。
 
 「設定」＞「Safari」＞「詳細」＞「Webインスペクタ」スイッチをONにします。
-## SafariLauncherのビルド
-
-実機でのMobile Safariの起動にはSafariLauncherと呼ばれるiOSアプリを使用します。
-以下のコマンドでSafariLauncherのビルドおよび実機への転送を行います。
-
-```
-git clone https://github.com/appium/appium.git
-cd appium
-./reset.sh --ios --real-safari
-ios-deploy --debug --bundle ./node_modules/safari-launcher/build/Release-iphoneos/SafariLauncher.app
-```
-
-転送が成功すると実機上でSafariLauncherアプリが起動されます。画面中央にあるLaunch Safariリンクをタップすると、Mobile Safari上でアップルのサイトが開きます。
-アプリの動作が確認できたらターミナル上でq ＞ Enterを入力し、アプリを終了します。
 
 
-## 固有の設定が必要なパラメータの設定
+## テストの実行
 
-[iOSアプリのテスト](https://github.com/sitoolkit/sit-wt-archetype/wiki/iOS%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88#%E5%9B%BA%E6%9C%89%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%AA%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E8%A8%AD%E5%AE%9A)と同様、sit-wt-runtime-conf.xmlにあるmobileSafariDemoプロファイルの下記項目を設定します。
+### 準備
 
-* Device Name
-* UDID
-* Device Pixcel Ratio
+テスト実行前に、テストの実行に必要となるソフトウェアを起動します。
 
 
-## Demo:テストの実行
-
-以下のコマンドでテストプロジェクトの作成・テスト実行を行います。
-テスト対象端末はPCに接続してロックを解除し、ホーム画面を開いた状態にします。
+#### Appiumの起動
 
 ```
-mvn -DarchetypeGroupId=org.sitoolkit.wt -DarchetypeArtifactId=sit-wt-archetype -DarchetypeVersion=LATEST -DgroupId=a.b.c -DartifactId=sit-wt -Darchetype.interactive=false -B archetype:generate
-cd sit-wt
-mvn -P setup
-osascript -e 'tell application "Terminal" to do script "appium -U <UDID> --safari --browser-name \"Safari\""'
+osascript -e 'tell application "Terminal" to do script "appium"'
+```
+
+
+#### ios-webkit-debug-proxyの起動（実機でテストする場合のみ）
+
+テスト対象端末をUSBでPCと接続し、ロックを解除した状態にします。
+「\<UDID\>」は[プロパティファイル作成](#プロパティファイル作成)で指定したものと同じ値を設定します。
+
+```
 osascript -e 'tell application "Terminal" to do script "ios_webkit_debug_proxy -c <UDID>:27753 -d"'
-mvn -P ci,mobile-safari-demo
 ```
 
-ログの確認をし易くするため、appiumとios_webkit_debug_proxyはそれぞれ新規ターミナル上で実行します。osascriptコマンドでAppleScriptを使用し、ターミナル起動とコマンド実行をします。「\<UDID\>」は、テスト対象端末のUDIDに置き換えて実行します。
+### テスト実行
+
+上記ソフトウェア起動後、以下のコマンドを実行します。
+
+```
+cd project_root
+mvn clean verify -Ddriver.type=ios
+```
+
+
+
+## 参考
+
+### Desired Capabilitiesについて
+
+[プロパティファイル作成](#プロパティファイル作成)で指定しているDesired Capabilitiesの項目は、
+Mobile Safariでのテストに必要な最低限の項目のみ指定しています。
+ここで使用した以外に指定可能な項目については、Appiumの公式サイトをご確認下さい。
+
+http://appium.io/slate/en/master/?ruby#appium-server-capabilities
+
+### UDIDの確認方法
+
+以下の手順で確認できます。
+
+1.「Appleロゴ」＞「このMacについて」をクリック
+
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/apple_menu.png" width="100px"/>
+
+2.「システムレポート...」をクリック
+
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/about_this_Mac.png" width="300px"/>
+
+3.「ハードウェア」＞「USB」＞「USB装置ツリー」＞「iPhone」をクリック＞ウィンドウ右下のペイン内を下にスクロール
+
+iPhoneの製品情報にある「シリアル番号」と表示されているものがUDIDです。
+
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/check_udid.png" width="300px"/>
+
+
