@@ -1,16 +1,15 @@
-ここではテストに使用するSeleniumのバージョンを変更する設定方法について説明します。
+ここではテストに使用するSeleniumのバージョンを変更する方法について説明します。
 
-Seleniumのバージョンを、使用するブラウザとそのバージョンに合わせる必要があります。
+テストの実行には、Seleniumのライブラリが、使用するブラウザをサポートしているバージョンのものである必要があります。
 
-以下はsit-wtで使用している現状のwebDriverが最新版のFirefox(Ver.44.0.2 / 2016年2月時点)に対応していないための、暫定対応です。
-ダウンロードしたpom.xmlの14行目と15行目の間に、以下のdependencyを挿入します。
+Seleniumのバージョンは、クイクスタート「[サンプルテストの実行](https://github.com/sitoolkit/sit-wt-all/wiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88#%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E5%AE%9F%E8%A1%8C)」
+1行目のコマンドでダウンロードしたpom.xmlにプロパティとして定義されています。selenium.versionに使用するバージョンを指定します。
 ```
-    <dependency>
-      <groupId>org.seleniumhq.selenium</groupId>
-      <artifactId>selenium-java</artifactId>
-      <version>2.52.0</version>
-    </dependency>
+  <properties>
+          :
+    <selenium.version>3.X.X</selenium.version>
+          :
+  </properties>
 ```
-
 
 Firefoxのバージョンに対応するSeleniumのバージョンを調べるにはSeleniumHQが公開している[CHANGELOG](https://github.com/SeleniumHQ/selenium/blob/master/java/CHANGELOG)を参照してください。
