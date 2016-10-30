@@ -115,16 +115,16 @@ http://appium.io/slate/en/master/?ruby#appium-server-capabilities
 
 1.「Appleロゴ」＞「このMacについて」をクリック
 
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/apple_menu.png" width="100px"/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/apple_menu.png" width="300px"/>
 
 2.「システムレポート...」をクリック
 
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/about_this_Mac.png" width="300px"/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/about_this_Mac.png" width="500px"/>
 
 3.「ハードウェア」＞「USB」＞「USB装置ツリー」＞「iPhone」をクリック＞ウィンドウ右下のペイン内を下にスクロール
 
 iPhoneの製品情報にある「シリアル番号」と表示されているものがUDIDです。
 
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/check_udid.png" width="300px"/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Mobile-Safariのテスト/check_udid.png" width="600px"/>
 
 
