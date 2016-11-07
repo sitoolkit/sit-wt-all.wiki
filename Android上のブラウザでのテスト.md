@@ -64,9 +64,9 @@ Android SDK追加パッケージは、Android SDK標準のパッケージ管理�
     * **macOS**
 <br/>ターミナルでコマンド`android`を実行します。
 1. 必要なパッケージにチェックを入れて「Install X packages...」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_sdk_select_package.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/select_package.png" width="500px"/>
 1. ライセンス確認ウィンドウが開くので、同意してインストールを「Install」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_sdk_accept_license.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/accept_license.png" width="600px"/>
 
 #### 補足
 
@@ -100,20 +100,20 @@ mkdir -p src/main/resources    <- macOS
     * **macOS**
 <br/>ターミナルでコマンド`android avd`を実行します。
 1. 「Create...」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/avd_manager.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/avd_manager.png" width="500px"/>
 1. 以下のように設定します。ここでは例としてTargetに「Android 6.0」、CPU/ABIに「Intel Atom (x86)」を設定しています。入力が終わったら「OK」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/create_avd.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/create_avd.png" height="500px"/>
 1. 確認画面が表示されるので、「OK」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/result_of_creating_avd.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/result_of_creating_avd.png" width="500px"/>
 
 ### エミュレータの起動
 
 1. AVD Managerで起動したいAVDを選択し、「Start...」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/start_avd.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/start_avd.png" width="500px"/>
 1. 「Launch」ボタンをクリックします。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/launch_options.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/launch_options.png" height="300px"/>
 1. エミュレータが起動し、HOME画面が表示されればOKです。
-<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_emulator.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_emulator.png" width="300px"/>
 
 ## 実機の準備
 
