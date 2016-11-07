@@ -10,32 +10,30 @@
 
 ## 実行環境
 以下のソフトウェアをインストールします。
-+ Node.js
-+ Appium
-+ Android SDK
-+ Android SDK追加パッケージ
-    + Android SDK Platform-tools
-    + Android SDK Build-tools
-    + SDK Platform (Android X.X(API XX)) ※
-    + Intel x86 Emulator Accelerator(HAXM installer) ※
+* Homebrew
+* Node.js
+* Appium
+* Android SDK
+* Android SDK追加パッケージ
+    * Android SDK Platform-tools
+    * Android SDK Build-tools
+    * SDK Platform (Android X.X(API XX)) ※
+    * Intel x86 Emulator Accelerator(HAXM installer) ※
 
 ※エミュレータ上のテストのみで使用
 
 ### 実行環境の準備 (Windows)
 
 1. **android-sdk**
-<br/>以下のサイトからandroid-sdkのzipファイル（android-sdk_r24.4.1-windows.zip）をダウンロードし、任意のディレクトリに解凍します。
+<br/>以下のサイトからandroid-sdkのzipファイル（android-sdk_rXX.X.X-windows.zip）をダウンロードし、任意のディレクトリに解凍します。
 <br/><a href="https://developer.android.com/studio/index.html?hl=ja" target="android-sdk">
 https://developer.android.com/studio/index.html?hl=ja</a>
 1. **Node.js**
 <br/>以下のサイトからNode.jsのインストーラー（Windows Installer (.msi)）をダウンロードし、実行します。
 <br/><a href="https://nodejs.org/ja/download/" target="node.js">https://nodejs.org/ja/download/</a>
 1. **Appium**
-<br/>コマンドプロンプトで以下のコマンドを実行します。
-```
-npm install -g appium
-```
-4. **環境変数**
+<br/>コマンドプロンプトでコマンド`npm install -g appium`を実行します。
+1. **環境変数**
 <br/>コマンドプロンプトを管理者モードで起動し、以下のコマンドを実行します。
 ```
 setx ANDROID_HOME "<android-sdkの解凍先ディレクトリ>" -m
@@ -59,22 +57,19 @@ brew install android-sdk
 Android SDK追加パッケージは、Android SDK標準のパッケージ管理マネージャ「Android SDK Manager」を利用して入手・インストールを行います。
 
 1. Android SDK Managerを起動します。
-* **Windows**
+    * **Windows**
 <br/>解凍先ディレクトリの「SDK Manager.exe」を開きます。
-* **macOS**
-<br/>ターミナルで以下のコマンドを実行します。
-```
-android
-```
-2. 必要なパッケージにチェックを入れて「Install X packages...」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android-sdk_select_package.png"/>
-2. ライセンス確認ウィンドウが開くので、同意してインストールを「Install」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android-sdk_accept_license.png"/>
+    * **macOS**
+<br/>ターミナルでコマンド`android`を実行します。
+1. 必要なパッケージにチェックを入れて「Install X packages...」ボタンをクリックします。
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_sdk_select_package.png"/>
+1. ライセンス確認ウィンドウが開くので、同意してインストールを「Install」ボタンをクリックします。
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_sdk_accept_license.png"/>
 
 #### 補足
 
 * **Intel x86 Emulator Accelerator(HAXM installer)**
-<br/>Android SDK Managerで指定されているバージョンのものが入手できない場合は、配布サイトから個別に入手する必要があります。
+Android SDK Managerで指定されているバージョンのものが入手できない場合は、配布サイトから個別に入手する必要があります。
 ダウンロード・インストール方法の詳細は以下のサイトを参照してください。
 <br/><a href="https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager" target="HAXM_installer">
 https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager</a>
@@ -91,46 +86,32 @@ mkdir -p src/main/resources    <- macOS
 (echo browserName=browser&echo deviceName=Android) > src/main/resources/capabilities.properties
 ```
 
-<!-- 
-上記ではDesired Capabilitiesと呼ばれる、Appium Serverの振る舞いを定義するキー・値のペアを、
-SIT-WTが使用するプロパティファイルcapability.propertiesとして作成しています。
--->
-
 ## エミュレータの準備
 
 ### Android Virtual Device (AVD)の作成
 
 エミュレートするデバイスの環境設定である、AVDを作成します。
 
-<!-- 
-AVDとはシミュレートしたいデバイスを定義するための環境設定です。
-AVDで定義するプロパティには、ハードウェアプロファイルやシステムイメージ、ストレージ領域、スキンなどがあります。
--->
-
 1. Android Virtual Device (AVD) Managerを起動します。
-* **Windows**
+    * **Windows**
 <br/>解凍先ディレクトリの「AVD Manager.exe」を開きます。
-* **macOS**
-<br/>ターミナルで以下のコマンドを実行します。
-```
-android avd
-```
-2. 「Create...」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/avd_manager.png"/>
-2. 以下の例のように設定します。CPU/ABIには「Intel Atom (x86)」を設定します。入力が終わったら「OK」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/create_avd.png"/>
-2. 確認画面が表示されるので、「OK」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/result_of_creating_avd.png"/>
-一覧に作成したAVDが表示されればOKです。
+    * **macOS**
+<br/>ターミナルでコマンド`android avd`を実行します。
+1. 「Create...」ボタンをクリックします。
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/avd_manager.png"/>
+1. 以下のように設定します。ここでは例としてTargetに「Android 6.0」、CPU/ABIに「Intel Atom (x86)」を設定しています。入力が終わったら「OK」ボタンをクリックします。
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/create_avd.png"/>
+1. 確認画面が表示されるので、「OK」ボタンをクリックします。
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/result_of_creating_avd.png"/>
 
 ### エミュレータの起動
 
 1. AVD Managerで起動したいAVDを選択し、「Start...」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/start_avd.png"/>
-1. デフォルトのまま「Launch」ボタンをクリックします。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/launch_avd.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/start_avd.png"/>
+1. 「Launch」ボタンをクリックします。
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/launch_options.png"/>
 1. エミュレータが起動し、HOME画面が表示されればOKです。
-<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_emulator.png"/>
+<br/><img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-wt-all/img/Android上のブラウザでのテスト/android_emulator.png"/>
 
 ## 実機の準備
 
