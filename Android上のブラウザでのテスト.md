@@ -10,17 +10,19 @@
 
 ## 実行環境
 以下のソフトウェアをインストールします。
-* Homebrew
+* Homebrew ※1
 * Node.js
 * Appium
 * Android SDK
 * Android SDK追加パッケージ
     * Android SDK Platform-tools
     * Android SDK Build-tools
-    * SDK Platform (Android X.X(API XX)) ※
-    * Intel x86 Emulator Accelerator(HAXM installer) ※
+    * SDK Platform (Android X.X(API XX)) ※2
+    * Intel x86 Emulator Accelerator(HAXM installer) ※2
 
-※エミュレータ上のテストのみで使用
+※1 macOSのみでインストール
+
+※2 エミュレータ上のテストのみでインストール
 
 ### 実行環境の準備 (Windows)
 
@@ -69,7 +71,7 @@ Android SDK追加パッケージは、Android SDK標準のパッケージ管理�
 #### 補足
 
 * **Intel x86 Emulator Accelerator(HAXM installer)**
-Android SDK Managerで指定されているバージョンのものが入手できない場合は、配布サイトから個別に入手する必要があります。
+<br/>Android SDK Managerで指定されているバージョンのものが入手できない場合は、配布サイトから個別に入手する必要があります。
 ダウンロード・インストール方法の詳細は以下のサイトを参照してください。
 <br/><a href="https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager" target="HAXM_installer">
 https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager</a>
